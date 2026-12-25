@@ -1,0 +1,10 @@
+<html>
+<body>
+<p>Performs independent static SQL analysis on MyBatis mapper XML statements, dynamic SQL tags, and <code>&lt;resultMap&gt;</code> column mappings using local project DDL files (<code>.sql</code> / <code>.ddl</code>) without connecting to a database.</p>
+<ul>
+  <li><b>Dynamic SQL checks</b>: unresolved or cyclic <code>&lt;include&gt;</code>, missing required attributes on <code>&lt;if&gt;</code> / <code>&lt;when&gt;</code> / <code>&lt;foreach&gt;</code> / <code>&lt;bind&gt;</code>, invalid <code>&lt;choose&gt;</code>, redundant <code>WHERE</code> / <code>SET</code> keywords, and post-expansion syntax issues (trailing commas, empty clauses, consecutive operators).</li>
+  <li><b>Dangerous SQL warnings</b>: <code>UPDATE</code> / <code>DELETE</code> without <code>WHERE</code>, dynamic <code>&lt;where&gt;</code> / <code>&lt;trim prefix="WHERE"&gt;</code> that may become empty at runtime, tautological <code>WHERE</code> clauses, and raw <code>${...}</code> SQL interpolation risks.</li>
+  <li><b>Static schema consistency</b>: unknown tables and columns against local DDL files, <code>INSERT</code> column/value count mismatches, omitted <code>NOT NULL</code> columns without defaults, and conservative <code>&lt;resultMap&gt;</code> <code>column</code> validation.</li>
+</ul>
+</body>
+</html>

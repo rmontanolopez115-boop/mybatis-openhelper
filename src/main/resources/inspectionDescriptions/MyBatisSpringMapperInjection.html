@@ -1,0 +1,14 @@
+<html>
+<body>
+Reports Spring / Spring Boot MyBatis mapper injection issues without requiring IntelliJ IDEA Ultimate:
+<ul>
+  <li>Detects MyBatis or MyBatis-Plus mapper interfaces injected via <code>@Autowired</code>, <code>@Resource</code>,
+      <code>@Inject</code>, single-constructor injection, or Lombok <code>@RequiredArgsConstructor</code> that are
+      not registered as Spring beans via <code>@Mapper</code>, <code>@MapperScan</code>, <code>MapperScannerConfigurer</code>,
+      or <code>MapperFactoryBean</code>, and offers a quick fix to add <code>@Mapper</code>.</li>
+  <li>Flags unresolved literal base packages declared in <code>@MapperScan</code>.</li>
+</ul>
+<p>Stays conservatively silent when injection is optional (<code>required = false</code> / <code>Optional</code> /
+<code>ObjectProvider</code>) or when dynamic <code>${...}</code> scan placeholders are present.</p>
+</body>
+</html>

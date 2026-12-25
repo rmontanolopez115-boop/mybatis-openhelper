@@ -1,0 +1,87 @@
+<templateSet group="MyBatis OpenHelper">
+    <template name="cdata"
+              value="&lt;![CDATA[$SELECTION$$END$]]&gt;"
+              description="MyBatis CDATA section"
+              toReformat="false"
+              toShortenFQNames="false">
+        <context>
+            <option name="MYBATIS_XML_SQL" value="true"/>
+        </context>
+    </template>
+    <template name="foreach"
+              value="&lt;foreach collection=&quot;$COLLECTION$&quot; item=&quot;$ITEM$&quot; open=&quot;$OPEN$&quot; separator=&quot;$SEP$&quot; close=&quot;$CLOSE$&quot;&gt;&#10;    #{$ITEM$}$END$&#10;&lt;/foreach&gt;"
+              description="MyBatis foreach collection loop"
+              toReformat="true"
+              toShortenFQNames="false">
+        <variable name="COLLECTION" expression="" defaultValue="&quot;list&quot;" alwaysStopAt="true"/>
+        <variable name="ITEM" expression="" defaultValue="&quot;item&quot;" alwaysStopAt="true"/>
+        <variable name="OPEN" expression="" defaultValue="&quot;(&quot;" alwaysStopAt="true"/>
+        <variable name="SEP" expression="" defaultValue="&quot;,&quot;" alwaysStopAt="true"/>
+        <variable name="CLOSE" expression="" defaultValue="&quot;)&quot;" alwaysStopAt="true"/>
+        <context>
+            <option name="MYBATIS_XML_SQL" value="true"/>
+        </context>
+    </template>
+    <template name="in"
+              value="IN&#10;&lt;foreach collection=&quot;$COLLECTION$&quot; item=&quot;$ITEM$&quot; open=&quot;(&quot; separator=&quot;,&quot; close=&quot;)&quot;&gt;&#10;    #{$ITEM$}&#10;&lt;/foreach&gt;$END$"
+              description="MyBatis SQL IN (...) foreach clause"
+              toReformat="true"
+              toShortenFQNames="false">
+        <variable name="COLLECTION" expression="" defaultValue="&quot;list&quot;" alwaysStopAt="true"/>
+        <variable name="ITEM" expression="" defaultValue="&quot;item&quot;" alwaysStopAt="true"/>
+        <context>
+            <option name="MYBATIS_XML_SQL" value="true"/>
+        </context>
+    </template>
+    <template name="if"
+              value="&lt;if test=&quot;$COND$&quot;&gt;&#10;    $END$&#10;&lt;/if&gt;"
+              description="MyBatis dynamic if tag"
+              toReformat="true"
+              toShortenFQNames="false">
+        <variable name="COND" expression="" defaultValue="&quot;param != null&quot;" alwaysStopAt="true"/>
+        <context>
+            <option name="MYBATIS_XML_SQL" value="true"/>
+        </context>
+    </template>
+    <template name="where"
+              value="&lt;where&gt;&#10;    $END$&#10;&lt;/where&gt;"
+              description="MyBatis dynamic where tag"
+              toReformat="true"
+              toShortenFQNames="false">
+        <context>
+            <option name="MYBATIS_XML_SQL" value="true"/>
+        </context>
+    </template>
+    <template name="choose"
+              value="&lt;choose&gt;&#10;    &lt;when test=&quot;$COND$&quot;&gt;&#10;        $END$&#10;    &lt;/when&gt;&#10;    &lt;otherwise&gt;&#10;    &lt;/otherwise&gt;&#10;&lt;/choose&gt;"
+              description="MyBatis dynamic choose/when/otherwise tag"
+              toReformat="true"
+              toShortenFQNames="false">
+        <variable name="COND" expression="" defaultValue="&quot;param != null&quot;" alwaysStopAt="true"/>
+        <context>
+            <option name="MYBATIS_XML_SQL" value="true"/>
+        </context>
+    </template>
+    <template name="collection"
+              value="&lt;collection property=&quot;$PROPERTY$&quot; ofType=&quot;$OF_TYPE$&quot;&gt;&#10;    $END$&#10;&lt;/collection&gt;"
+              description="MyBatis resultMap collection mapping"
+              toReformat="true"
+              toShortenFQNames="false">
+        <variable name="PROPERTY" expression="" defaultValue="&quot;items&quot;" alwaysStopAt="true"/>
+        <variable name="OF_TYPE" expression="" defaultValue="&quot;java.lang.Object&quot;" alwaysStopAt="true"/>
+        <context>
+            <option name="MYBATIS_XML_RESULT_MAP" value="true"/>
+        </context>
+    </template>
+    <template name="association"
+              value="&lt;association property=&quot;$PROPERTY$&quot; javaType=&quot;$JAVA_TYPE$&quot;&gt;&#10;    $END$&#10;&lt;/association&gt;"
+              description="MyBatis resultMap association mapping"
+              toReformat="true"
+              toShortenFQNames="false">
+        <variable name="PROPERTY" expression="" defaultValue="&quot;detail&quot;" alwaysStopAt="true"/>
+        <variable name="JAVA_TYPE" expression="" defaultValue="&quot;java.lang.Object&quot;" alwaysStopAt="true"/>
+        <context>
+            <option name="MYBATIS_XML_RESULT_MAP" value="true"/>
+        </context>
+    </template>
+</templateSet>

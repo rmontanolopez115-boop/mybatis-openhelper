@@ -1,0 +1,13 @@
+<html>
+<body>
+Checks Java entity classes against the resolved offline database schema (local DDL files or offline metadata snapshots)
+without connecting to any live database.
+<ul>
+  <li>Flags missing tables referenced by <code>@Table</code>/<code>@TableName</code>.</li>
+  <li>Flags entity fields mapped to missing database columns.</li>
+  <li>Flags incompatible SQL/Java types and <code>BIGINT</code> narrowing risks.</li>
+  <li>Flags primitive Java fields mapped to nullable columns and nullability/primary-key/length drift.</li>
+  <li>Flags omitted required (<code>NOT NULL</code> without default or auto-generation) columns and offers incremental diff-previewed merge.</li>
+</ul>
+</body>
+</html>

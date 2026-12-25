@@ -1,0 +1,7 @@
+<select id="findUsers" resultType="demo.User">
+    SELECT <include refid="baseCols"/>
+    FROM users
+    <where>
+        <if test="name != null">AND user_name = #{name}</if>
+    </where>
+</select>

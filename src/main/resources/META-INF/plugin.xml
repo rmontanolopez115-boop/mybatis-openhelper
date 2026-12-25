@@ -1,0 +1,312 @@
+<idea-plugin url="https://github.com/xiucaicoder/mybatis-openhelper">
+    <id>org.mybatis.openhelper</id>
+    <name>MyBatis OpenHelper</name>
+    <vendor url="https://github.com/xiucaicoder">xiucaicoder</vendor>
+    <description><![CDATA[
+<p>Navigate and refactor MyBatis Java mappers and XML statements. MyBatis OpenHelper is an independent, MIT-licensed IntelliJ Platform plugin. It runs locally on the Java platform APIs without requiring IntelliJ IDEA Ultimate, live database connections, or stored database credentials.</p>
+<p><b>Key capabilities:</b></p>
+<ul>
+  <li><b>Navigation &amp; Refactoring</b>: Bidirectional gutter navigation (with configurable icons) and safe rename between Java mapper methods and XML statements, cross-file <code>resultMap</code> / <code>sql</code> ID completion, navigation, and rename, plus <code>typeAlias</code> indexing.</li>
+  <li><b>Parameters, OGNL &amp; ResultMap Assistance</b>: Completion, navigation, conservative diagnostics, <code>@Param</code> insertion, and statically safe alias rename for <code>#{...}</code>, <code>${...}</code>, dynamic OGNL tags, and static <code>&lt;include&gt;</code> fragments; <code>resultMap</code> property completion, validation, rename, and missing-property insertion.</li>
+  <li><b>Inspections, Templates &amp; Formatting</b>: Missing mapper XML/statement inspection and stub creation, conservative unused XML mapping inspection and deletion, MyBatis XML live templates, CDATA wrapping, and mapper XML Reformat Code integration.</li>
+  <li><b>Offline SQL Analysis &amp; Diff-Previewed Code Generation</b>: Local <code>.sql</code>/<code>.ddl</code> and offline <code>.schema.json</code> metadata indexing, dynamic SQL expansion preview, static SQL danger and schema consistency checks, method-name and SQL reverse generation, class-to-DDL, JOIN queries, pagination (including optional PageHelper and MyBatis-Plus modes when present), and metadata-to-CRUD with incremental merge—all routed through diff preview.</li>
+  <li><b>Offline SQL Lab &amp; Diagnostics</b>: Preview-only MyBatis log-to-SQL conversion and console filtering, offline parameterized SQL evaluation, static slow-SQL and pasted <code>EXPLAIN</code> plan analysis, and diff-previewed standalone JUnit (and optional <code>@MybatisTest</code> or <code>@MybatisPlusTest</code>) mapper test generation.</li>
+  <li><b>Spring, MyBatis-Plus &amp; Multi-Module Support</b>: Static Community-Edition indexing of <code>@Mapper</code>, <code>@MapperScan</code>, Spring XML, programmatic <code>SqlSessionFactoryBean</code>, and base configuration files, Spring mapper injection inspection, MyBatis-Plus compatibility, and module-scoped resolution.</li>
+</ul>
+<p><b>Scope note</b>: All SQL analysis, testing, and EXPLAIN features are offline and preview-only; the plugin never executes SQL against a live database or stores database credentials.</p>
+]]></description>
+    <change-notes><![CDATA[
+<p><b>0.1.0</b></p>
+<ul>
+  <li>Initial development build under the MIT License.</li>
+  <li>Added Java/XML mapper navigation, configurable gutter icons, safe method/statement/ID/property/parameter rename, <code>@Param</code> and OGNL assistance, <code>resultMap</code> and <code>typeAlias</code> support, missing/unused mapping inspections, live templates, and mapper XML formatting.</li>
+  <li>Added offline local-DDL and <code>.schema.json</code> SQL analysis, dynamic SQL preview, diff-previewed code generation (method-name derivation, SQL reverse generation, class-to-DDL, JOIN, pagination, metadata-to-CRUD, and incremental merge), offline SQL Lab (log conversion, parameterized preview, slow-SQL / <code>EXPLAIN</code> diagnosis, and mapper test generation), and Community-Edition Spring/Boot, MyBatis-Plus, and multi-module support.</li>
+  <li>Known scope limits: no live database connections or SQL execution, no IDEA Ultimate Spring integration, and desktop smoke tests cover selected workflows only. The full IDE compatibility range remains unverified.</li>
+</ul>
+]]></change-notes>
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.java</depends>
+    <projectListeners>
+        <listener class="org.mybatis.openhelper.navigation.MapperRenameNavigation" topic="com.intellij.codeInsight.template.TemplateManagerListener"/>
+    </projectListeners>
+    <extensions defaultExtensionNs="com.intellij">
+        <codeInsight.lineMarkerProvider language="JAVA" implementationClass="org.mybatis.openhelper.navigation.MapperLineMarkerProvider"/>
+        <codeInsight.lineMarkerProvider language="XML" implementationClass="org.mybatis.openhelper.navigation.MapperLineMarkerProvider"/>
+        <psi.referenceContributor language="XML" implementation="org.mybatis.openhelper.navigation.MapperReferenceContributor"/>
+        <renamePsiElementProcessor order="first" implementation="org.mybatis.openhelper.navigation.MapperRenameProcessor"/>
+        <gotoDeclarationHandler implementation="org.mybatis.openhelper.navigation.MapperRenameNavigation"/>
+        <completion.contributor language="XML" order="first" implementationClass="org.mybatis.openhelper.navigation.ParameterCompletion"/>
+        <psi.referenceContributor language="XML" implementation="org.mybatis.openhelper.navigation.ParameterReferences"/>
+        <psi.referenceContributor language="JAVA" implementation="org.mybatis.openhelper.navigation.ParameterReferences"/>
+        <annotator language="XML" implementationClass="org.mybatis.openhelper.navigation.ParameterAnnotator"/>
+        <intentionAction>
+            <language>JAVA</language>
+            <className>org.mybatis.openhelper.navigation.AddParamIntention</className>
+            <category>MyBatis OpenHelper</category>
+        </intentionAction>
+        <renamePsiElementProcessor order="first" implementation="org.mybatis.openhelper.navigation.ParameterRenameProcessor"/>
+        <psi.referenceContributor language="XML" implementation="org.mybatis.openhelper.navigation.XmlIdReferences"/>
+        <completion.contributor language="XML" order="first" implementationClass="org.mybatis.openhelper.navigation.XmlIdCompletion"/>
+        <renamePsiElementProcessor order="first" implementation="org.mybatis.openhelper.navigation.XmlIdRenameProcessor"/>
+        <psi.referenceContributor language="XML" implementation="org.mybatis.openhelper.navigation.ResultPropertyReferences"/>
+        <completion.contributor language="XML" order="first" implementationClass="org.mybatis.openhelper.navigation.ResultPropertyCompletion"/>
+        <annotator language="XML" implementationClass="org.mybatis.openhelper.navigation.ResultPropertyAnnotator"/>
+        <renamePsiElementProcessor order="first" implementation="org.mybatis.openhelper.navigation.ResultPropertyRenameProcessor$FieldProcessor"/>
+        <renamePsiElementProcessor order="first" implementation="org.mybatis.openhelper.navigation.ResultPropertyRenameProcessor$MethodProcessor"/>
+        <intentionAction>
+            <language>XML</language>
+            <className>org.mybatis.openhelper.navigation.GenerateResultMapPropertiesIntention</className>
+            <category>MyBatis OpenHelper</category>
+        </intentionAction>
+        <applicationService serviceImplementation="org.mybatis.openhelper.settings.MyBatisSettingsState"/>
+        <applicationConfigurable parentId="tools"
+                                 instance="org.mybatis.openhelper.settings.MyBatisSettingsConfigurable"
+                                 id="org.mybatis.openhelper.settings"
+                                 displayName="MyBatis OpenHelper"/>
+        <localInspection language="JAVA"
+                         shortName="MyBatisMissingMapperStatement"
+                         displayName="Missing MyBatis mapper XML or statement"
+                         groupName="MyBatis OpenHelper"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         implementationClass="org.mybatis.openhelper.navigation.MissingMapperStatementInspection"/>
+        <localInspection language="XML"
+                         shortName="MyBatisUnusedMapperElement"
+                         displayName="Unused MyBatis XML mapping"
+                         groupName="MyBatis OpenHelper"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         implementationClass="org.mybatis.openhelper.navigation.UnusedMapperElementInspection"/>
+        <intentionAction>
+            <language>JAVA</language>
+            <className>org.mybatis.openhelper.navigation.CreateMapperStatementIntention</className>
+            <category>MyBatis OpenHelper</category>
+        </intentionAction>
+        <intentionAction>
+            <language>JAVA</language>
+            <className>org.mybatis.openhelper.navigation.GenerateMapperXmlIntention</className>
+            <category>MyBatis OpenHelper</category>
+        </intentionAction>
+        <intentionAction>
+            <language>XML</language>
+            <className>org.mybatis.openhelper.navigation.WrapWithCdataIntention</className>
+            <category>MyBatis OpenHelper</category>
+        </intentionAction>
+        <intentionAction>
+            <language>JAVA</language>
+            <className>org.mybatis.openhelper.navigation.GeneratePaginationJavaIntention</className>
+            <category>MyBatis OpenHelper</category>
+        </intentionAction>
+        <intentionAction>
+            <language>XML</language>
+            <className>org.mybatis.openhelper.navigation.GeneratePaginationXmlIntention</className>
+            <category>MyBatis OpenHelper</category>
+        </intentionAction>
+        <intentionAction>
+            <language>JAVA</language>
+            <className>org.mybatis.openhelper.navigation.GeneratePageHelperPaginationJavaIntention</className>
+            <category>MyBatis OpenHelper</category>
+        </intentionAction>
+        <intentionAction>
+            <language>XML</language>
+            <className>org.mybatis.openhelper.navigation.GeneratePageHelperPaginationXmlIntention</className>
+            <category>MyBatis OpenHelper</category>
+        </intentionAction>
+        <intentionAction>
+            <language>JAVA</language>
+            <className>org.mybatis.openhelper.navigation.GenerateMyBatisPlusPaginationJavaIntention</className>
+            <category>MyBatis OpenHelper</category>
+        </intentionAction>
+        <intentionAction>
+            <language>XML</language>
+            <className>org.mybatis.openhelper.navigation.GenerateMyBatisPlusPaginationXmlIntention</className>
+            <category>MyBatis OpenHelper</category>
+        </intentionAction>
+        <liveTemplateContext implementation="org.mybatis.openhelper.navigation.MyBatisTemplateContexts$SqlContext"/>
+        <liveTemplateContext implementation="org.mybatis.openhelper.navigation.MyBatisTemplateContexts$ResultMapContext"/>
+        <defaultLiveTemplates file="/liveTemplates/MyBatisOpenHelper.xml"/>
+        <preFormatProcessor implementation="org.mybatis.openhelper.navigation.MyBatisXmlPreFormatProcessor"/>
+        <postFormatProcessor implementation="org.mybatis.openhelper.navigation.MyBatisXmlPostFormatProcessor"/>
+        <completion.contributor language="XML" order="first" implementationClass="org.mybatis.openhelper.sql.SqlSchemaCompletion"/>
+        <psi.referenceContributor language="XML" implementation="org.mybatis.openhelper.sql.SqlSchemaReferences"/>
+        <localInspection language="XML"
+                         shortName="MyBatisSqlAnalysis"
+                         displayName="MyBatis SQL analysis, danger and schema consistency"
+                         groupName="MyBatis OpenHelper"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         implementationClass="org.mybatis.openhelper.sql.MyBatisSqlInspection"/>
+        <intentionAction>
+            <language>XML</language>
+            <className>org.mybatis.openhelper.sql.MyBatisSqlPreviewIntention</className>
+            <category>MyBatis OpenHelper</category>
+        </intentionAction>
+        <documentationProvider implementation="org.mybatis.openhelper.sql.MyBatisSqlDocumentationProvider"/>
+        <intentionAction>
+            <language>JAVA</language>
+            <className>org.mybatis.openhelper.codegen.DeriveQueryFromMethodNameIntention</className>
+            <category>MyBatis OpenHelper</category>
+        </intentionAction>
+        <intentionAction>
+            <className>org.mybatis.openhelper.codegen.GenerateFromSqlIntention</className>
+            <category>MyBatis OpenHelper</category>
+        </intentionAction>
+        <intentionAction>
+            <language>XML</language>
+            <className>org.mybatis.openhelper.codegen.GenerateResultMapAndModelFromSelectIntention</className>
+            <category>MyBatis OpenHelper</category>
+        </intentionAction>
+        <intentionAction>
+            <language>JAVA</language>
+            <className>org.mybatis.openhelper.codegen.GenerateDdlFromClassIntention</className>
+            <category>MyBatis OpenHelper</category>
+        </intentionAction>
+        <intentionAction>
+            <language>JAVA</language>
+            <className>org.mybatis.openhelper.codegen.GenerateJoinQueryIntention</className>
+            <category>MyBatis OpenHelper</category>
+        </intentionAction>
+        <intentionAction>
+            <language>JAVA</language>
+            <className>org.mybatis.openhelper.codegen.GenerateJoinJsonQueryIntention</className>
+            <category>MyBatis OpenHelper</category>
+        </intentionAction>
+        <projectService serviceImplementation="org.mybatis.openhelper.db.DataSourceRegistry"/>
+        <toolWindow id="MyBatis OpenHelper Schema"
+                    anchor="right"
+                    factoryClass="org.mybatis.openhelper.db.MyBatisSchemaToolWindowFactory"/>
+        <localInspection language="JAVA"
+                         shortName="MyBatisEntitySchemaConsistency"
+                         displayName="MyBatis entity and database schema consistency"
+                         groupName="MyBatis OpenHelper"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         implementationClass="org.mybatis.openhelper.db.MyBatisEntitySchemaInspection"/>
+        <intentionAction>
+            <className>org.mybatis.openhelper.db.GenerateCrudFromDdlIntention</className>
+            <category>MyBatis OpenHelper</category>
+        </intentionAction>
+        <intentionAction>
+            <className>org.mybatis.openhelper.db.MergeCrudWithSchemaIntention</className>
+            <category>MyBatis OpenHelper</category>
+        </intentionAction>
+        <consoleFilterProvider implementation="org.mybatis.openhelper.testing.MyBatisLogConsoleFilterProvider"/>
+        <toolWindow id="MyBatis OpenHelper SQL Lab"
+                    anchor="bottom"
+                    factoryClass="org.mybatis.openhelper.testing.MyBatisSqlLabToolWindowFactory"/>
+        <localInspection language="XML"
+                         shortName="MyBatisSlowSql"
+                         displayName="MyBatis slow SQL and index usage diagnosis (offline)"
+                         groupName="MyBatis OpenHelper"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         implementationClass="org.mybatis.openhelper.testing.MyBatisSlowSqlInspection"/>
+        <intentionAction>
+            <className>org.mybatis.openhelper.testing.TestParameterizedSqlIntention</className>
+            <category>MyBatis OpenHelper</category>
+        </intentionAction>
+        <intentionAction>
+            <className>org.mybatis.openhelper.testing.DiagnoseSqlPerformanceIntention</className>
+            <category>MyBatis OpenHelper</category>
+        </intentionAction>
+        <intentionAction>
+            <className>org.mybatis.openhelper.testing.GenerateMapperTestIntention</className>
+            <category>MyBatis OpenHelper</category>
+        </intentionAction>
+        <intentionAction>
+            <className>org.mybatis.openhelper.testing.GenerateSpringBootMapperTestIntention</className>
+            <category>MyBatis OpenHelper</category>
+        </intentionAction>
+        <intentionAction>
+            <className>org.mybatis.openhelper.testing.GenerateMybatisPlusMapperTestIntention</className>
+            <category>MyBatis OpenHelper</category>
+        </intentionAction>
+        <codeInsight.lineMarkerProvider language="JAVA" implementationClass="org.mybatis.openhelper.spring.SpringMapperLineMarkerProvider"/>
+        <localInspection language="JAVA"
+                         shortName="MyBatisSpringMapperInjection"
+                         displayName="MyBatis Spring mapper injection and @MapperScan check"
+                         groupName="MyBatis OpenHelper"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         implementationClass="org.mybatis.openhelper.spring.SpringMapperInjectionInspection"/>
+        <psi.referenceContributor language="JAVA" implementation="org.mybatis.openhelper.spring.SpringMapperScanReferences"/>
+        <psi.referenceContributor language="XML" implementation="org.mybatis.openhelper.spring.SpringMapperScanReferences"/>
+    </extensions>
+    <actions>
+        <group id="org.mybatis.openhelper.codegen.Group"
+               text="MyBatis OpenHelper"
+               description="MyBatis OpenHelper code generation actions with diff preview"
+               popup="true">
+            <add-to-group group-id="GenerateGroup" anchor="last"/>
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <action id="org.mybatis.openhelper.codegen.DeriveMethodQuery"
+                    class="org.mybatis.openhelper.codegen.MyBatisCodegenActions$DeriveMethodQueryAction"
+                    text="Derive MyBatis Query from Method Name"
+                    description="Derive SQL, Java parameters and return type from a mapper method name with diff preview"/>
+            <action id="org.mybatis.openhelper.codegen.ReverseFromSql"
+                    class="org.mybatis.openhelper.codegen.MyBatisCodegenActions$ReverseGenerateFromSqlAction"
+                    text="Generate Mapper / XML / ResultMap / Model from SQL"
+                    description="Reverse-generate MyBatis mapper method, XML statement, resultMap and Java model from SQL with diff preview"/>
+            <action id="org.mybatis.openhelper.codegen.GenerateDdl"
+                    class="org.mybatis.openhelper.codegen.MyBatisCodegenActions$GenerateDdlAction"
+                    text="Generate SQL DDL from Java Class"
+                    description="Generate dialect-aware CREATE TABLE SQL DDL from a Java entity class with diff preview"/>
+            <action id="org.mybatis.openhelper.codegen.GenerateJoin"
+                    class="org.mybatis.openhelper.codegen.MyBatisCodegenActions$GenerateJoinAction"
+                    text="Generate MyBatis JOIN Query (Association / Collection)"
+                    description="Generate LEFT JOIN SQL, nested resultMap and mapper method with diff preview"/>
+            <action id="org.mybatis.openhelper.codegen.GenerateJoinJson"
+                    class="org.mybatis.openhelper.codegen.MyBatisCodegenActions$GenerateJoinJsonAction"
+                    text="Generate MyBatis JSON Aggregation JOIN Query"
+                    description="Generate dialect-aware JSON aggregation JOIN SQL, view DTO, resultMap and mapper method with diff preview"/>
+            <action id="org.mybatis.openhelper.codegen.GeneratePaginationPreview"
+                    class="org.mybatis.openhelper.codegen.MyBatisCodegenActions$GeneratePaginationPreviewAction"
+                    text="Generate MyBatis Pagination Query (Preview)"
+                    description="Generate companion paginated and count MyBatis queries with diff preview"/>
+            <action id="org.mybatis.openhelper.codegen.GeneratePageHelperPagination"
+                    class="org.mybatis.openhelper.codegen.MyBatisCodegenActions$GeneratePageHelperPaginationAction"
+                    text="Generate PageHelper Pagination Query (Preview)"
+                    description="Generate companion PageHelper default PageInfo method and custom _COUNT statement with diff preview when PageHelper is available"/>
+            <action id="org.mybatis.openhelper.codegen.GenerateMyBatisPlusPagination"
+                    class="org.mybatis.openhelper.codegen.MyBatisCodegenActions$GenerateMyBatisPlusPaginationAction"
+                    text="Generate MyBatis-Plus Page&lt;T&gt; Pagination Query (Preview)"
+                    description="Generate companion MyBatis-Plus Page&lt;T&gt; method and XML statement with diff preview when MyBatis-Plus Page is available"/>
+            <action id="org.mybatis.openhelper.db.GenerateCrudFromSchema"
+                    class="org.mybatis.openhelper.db.MyBatisDbActions$GenerateCrudFromSchemaAction"
+                    text="Generate / Merge MyBatis CRUD from Offline Schema"
+                    description="Generate or incrementally merge MyBatis entity, mapper and XML from local DDL or offline metadata snapshot with diff preview"/>
+            <action id="org.mybatis.openhelper.db.CheckDatabaseConsistency"
+                    class="org.mybatis.openhelper.db.MyBatisDbActions$CheckDatabaseConsistencyAction"
+                    text="Check MyBatis Database Consistency"
+                    description="Audit offline schema metadata, Java entity classes, and MyBatis mapper XML consistency without connecting to a live database"/>
+            <action id="org.mybatis.openhelper.testing.ConvertMyBatisLog"
+                    class="org.mybatis.openhelper.testing.MyBatisTestingActions$ConvertMyBatisLogAction"
+                    text="Convert MyBatis Log to SQL (Preview)"
+                    description="Convert MyBatis Preparing/Parameters log lines into formatted read-only SQL preview without executing against a database"/>
+            <action id="org.mybatis.openhelper.testing.TestParameterizedSql"
+                    class="org.mybatis.openhelper.testing.MyBatisTestingActions$TestParameterizedSqlAction"
+                    text="Test Parameterized MyBatis SQL (Offline Preview)"
+                    description="Evaluate dynamic MyBatis SQL and bind test parameters offline without connecting to a live database"/>
+            <action id="org.mybatis.openhelper.testing.DiagnoseSqlPerformance"
+                    class="org.mybatis.openhelper.testing.MyBatisTestingActions$DiagnoseSqlPerformanceAction"
+                    text="Diagnose MyBatis SQL Execution Plan &amp; Slow SQL (Offline)"
+                    description="Generate read-only EXPLAIN preview and run offline slow-SQL and index-usage diagnostics"/>
+            <action id="org.mybatis.openhelper.testing.AnalyzeExplainOutput"
+                    class="org.mybatis.openhelper.testing.MyBatisTestingActions$AnalyzeExplainOutputAction"
+                    text="Analyze Pasted EXPLAIN Plan (Offline)"
+                    description="Parse pasted MySQL or PostgreSQL EXPLAIN output offline to diagnose full scans, filesort, and temporary tables"/>
+            <action id="org.mybatis.openhelper.testing.GenerateMapperTest"
+                    class="org.mybatis.openhelper.testing.MyBatisTestingActions$GenerateMapperTestAction"
+                    text="Generate Standalone MyBatis Mapper Test"
+                    description="Generate standalone JUnit Mapper test class with diff preview, rollback teardown, and zero credentials"/>
+            <action id="org.mybatis.openhelper.testing.GenerateSpringBootMapperTest"
+                    class="org.mybatis.openhelper.testing.MyBatisTestingActions$GenerateSpringBootMapperTestAction"
+                    text="Generate Spring Boot @MybatisTest Mapper Test"
+                    description="Generate optional Spring Boot @MybatisTest Mapper slice test with diff preview when dependencies are confirmed available"/>
+            <action id="org.mybatis.openhelper.testing.GenerateMybatisPlusMapperTest"
+                    class="org.mybatis.openhelper.testing.MyBatisTestingActions$GenerateMybatisPlusMapperTestAction"
+                    text="Generate MyBatis-Plus @MybatisPlusTest Mapper Test"
+                    description="Generate optional MyBatis-Plus @MybatisPlusTest Mapper slice test with diff preview when dependencies are confirmed available"/>
+        </group>
+    </actions>
+</idea-plugin>
