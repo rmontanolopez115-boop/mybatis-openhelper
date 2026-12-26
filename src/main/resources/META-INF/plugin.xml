@@ -16,6 +16,8 @@
 <p><b>Scope note</b>: All SQL analysis, testing, and EXPLAIN features are offline and preview-only; the plugin never executes SQL against a live database or stores database credentials.</p>
 ]]></description>
     <change-notes><![CDATA[
+<p><b>0.1.1</b></p>
+<p>Click the green triangle beside a mapper XML statement to open its offline SQL preview in SQL Lab. The existing Java navigation icon remains available.</p>
 <p><b>0.1.0</b></p>
 <ul>
   <li>Initial development build under the MIT License.</li>
@@ -32,6 +34,7 @@
     <extensions defaultExtensionNs="com.intellij">
         <codeInsight.lineMarkerProvider language="JAVA" implementationClass="org.mybatis.openhelper.navigation.MapperLineMarkerProvider"/>
         <codeInsight.lineMarkerProvider language="XML" implementationClass="org.mybatis.openhelper.navigation.MapperLineMarkerProvider"/>
+        <codeInsight.lineMarkerProvider language="XML" implementationClass="org.mybatis.openhelper.navigation.SqlPreviewLineMarkerProvider"/>
         <psi.referenceContributor language="XML" implementation="org.mybatis.openhelper.navigation.MapperReferenceContributor"/>
         <renamePsiElementProcessor order="first" implementation="org.mybatis.openhelper.navigation.MapperRenameProcessor"/>
         <gotoDeclarationHandler implementation="org.mybatis.openhelper.navigation.MapperRenameNavigation"/>
